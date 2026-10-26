@@ -27,7 +27,7 @@
   --demo-bg: #111111;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -35,6 +35,24 @@ body {
   line-height: 1.6;
   min-height: 100vh;
   overflow-x: hidden;
+}
+/* NEW: skip link for keyboard users */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.6rem 1rem;
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+.skip-link:focus { top: 1rem; }
+/* NEW: visible focus for links, buttons, and form fields */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
 }
 .grid-bg {
   position: fixed;
@@ -52,6 +70,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   padding: 1.2rem 3.5rem;
   border-bottom: 1px solid var(--line);
   background: rgba(247,246,242,0.92);
@@ -62,6 +81,7 @@ header {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
+  white-space: nowrap;
 }
 nav { display: flex; gap: 2rem; }
 nav a {
@@ -69,6 +89,7 @@ nav a {
   letter-spacing: 0.04em;
   color: var(--muted);
   text-decoration: none;
+  white-space: nowrap;
 }
 nav a:hover { color: var(--text); }
 
@@ -88,7 +109,6 @@ nav a:hover { color: var(--text); }
   justify-content: center;
   border-right: 1px solid var(--line);
 }
-/* CHANGED: bigger logo and wordmark */
 .brand {
   align-self: flex-start;
   display: flex;
@@ -103,7 +123,6 @@ nav a:hover { color: var(--text); }
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-/* NEW: category tag above the headline */
 .hero-tag {
   font-size: 0.72rem;
   letter-spacing: 0.14em;
@@ -119,7 +138,6 @@ nav a:hover { color: var(--text); }
   letter-spacing: -0.015em;
   margin-bottom: 1.5rem;
 }
-/* NEW: proof line under the headline */
 .hero-lead {
   font-family: 'DM Serif Display', serif;
   font-size: 1.3rem;
@@ -135,7 +153,6 @@ nav a:hover { color: var(--text); }
   max-width: 48ch;
   margin-bottom: 2.25rem;
 }
-.hero-body + .hero-body { margin-top: -1.25rem; }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
 .hero-right {
@@ -237,7 +254,7 @@ nav a:hover { color: var(--text); }
 .feature-num { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 0.9rem; }
 .feature-title { font-family: 'DM Serif Display', serif; font-size: 1.35rem; margin-bottom: 0.75rem; font-weight: 400; }
 .feature-body { font-size: 0.85rem; line-height: 1.7; color: #555550; }
-.feature-body code, .hero-body code, .section p code {
+.feature-body code, .hero-body code, .section p code, .core-list code {
   font-family: 'DM Mono', monospace;
   font-size: 0.88em;
   background: rgba(0,0,0,0.06);
@@ -257,8 +274,43 @@ nav a:hover { color: var(--text); }
 .section > div { min-width: 0; }
 .section-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-top: 0.3rem; }
 .section h2 { font-family: 'DM Serif Display', serif; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.3; font-weight: 400; margin-bottom: 1rem; }
+.section h3 { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 2rem 0 0.75rem; }
 .section p { font-size: 0.9rem; line-height: 1.75; color: #4a4a46; max-width: 68ch; margin-bottom: 1.25rem; }
 .section p:last-child { margin-bottom: 0; }
+
+/* NEW: Core Commerce Profile list */
+.core-list {
+  list-style: none;
+  max-width: 720px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin: 1.25rem 0;
+}
+.core-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.78rem;
+}
+.core-list li:last-child { border-bottom: none; }
+.core-list span { color: var(--muted); }
+/* NEW: category chips for the broader library */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 720px;
+  margin: 0.5rem 0 1.25rem;
+  list-style: none;
+}
+.category-list li {
+  font-size: 0.72rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0.35rem 0.7rem;
+}
 
 .tiers { max-width: 720px; margin: 1.5rem 0; display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); background: var(--surface); }
 .tier { padding: 1.1rem 1.1rem; border-right: 1px solid var(--line); }
@@ -310,6 +362,8 @@ nav a:hover { color: var(--text); }
 .apply-status { margin-top: 0.6rem; font-size: 0.75rem; color: var(--muted); min-height: 1em; }
 .apply-status.is-success { color: #2f6b3a; }
 .apply-status.is-error { color: #a33a2a; }
+/* NEW: privacy note under the form */
+.apply-privacy { margin-top: 0.4rem; font-size: 0.7rem !important; color: var(--muted) !important; }
 
 .cta {
   position: relative;
@@ -323,8 +377,12 @@ nav a:hover { color: var(--text); }
   gap: 2rem;
 }
 .cta-text { font-family: 'DM Serif Display', serif; font-size: clamp(1.6rem, 2.4vw, 2.2rem); font-weight: 400; }
-.cta .btn-primary { background: var(--bg); color: var(--text); flex-shrink: 0; }
+.cta-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; flex-shrink: 0; }
+.cta .btn-primary { background: var(--bg); color: var(--text); }
 .cta .btn-primary:hover { background: #e8e6e0; }
+.cta .btn-secondary { border-color: rgba(255,255,255,0.35); color: var(--bg); }
+.cta .btn-secondary:hover { border-color: var(--bg); }
+.cta a:focus-visible { outline-color: var(--bg); }
 
 .btn-primary, .btn-secondary {
   display: inline-block;
@@ -334,8 +392,10 @@ nav a:hover { color: var(--text); }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: transform 0.15s, background 0.15s;
+  transition: transform 0.2s cubic-bezier(0.32,0.72,0,1), background 0.2s, border-color 0.2s;
 }
+.btn-primary:hover, .btn-secondary:hover { transform: translateY(-1px); }
+.btn-primary:active, .btn-secondary:active { transform: translateY(1px); }
 .btn-primary { background: var(--text); color: var(--bg); }
 .btn-primary:hover { background: #333; }
 .btn-secondary { border: 1px solid rgba(0,0,0,0.2); color: var(--text); }
@@ -358,9 +418,17 @@ footer {
 .footer-links a { color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--text); }
 
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn-primary, .btn-secondary { transition: none; }
+}
+
 @media (max-width: 900px) {
   header, .hero-left, .stat, .feature, .section, .cta, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
-  nav { display: none; }
+  /* CHANGED: nav stays visible on mobile as a swipeable row instead of disappearing */
+  header { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+  nav { width: 100%; overflow-x: auto; gap: 1.5rem; padding-bottom: 0.25rem; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
   .hero { grid-template-columns: 1fr; }
   .hero-left { border-right: none; padding-top: 3rem; padding-bottom: 2.5rem; }
   .hero-right { padding: 1.5rem; }
@@ -371,6 +439,7 @@ footer {
   .tier { border-right: none; border-bottom: 1px solid var(--line); }
   .tier:last-child { border-bottom: none; }
   .cta { flex-direction: column; text-align: center; }
+  .cta-actions { justify-content: center; }
   footer { flex-direction: column; gap: 0.75rem; text-align: center; }
   .apply-row { flex-direction: column; }
   .apply-select, .apply-email, .apply-submit { width: 100%; border: 1px solid rgba(0,0,0,0.18); }
@@ -378,7 +447,7 @@ footer {
 }
 /* Phones */
 @media (max-width: 600px) {
-  header { padding-top: 1rem; padding-bottom: 1rem; }
+  header { padding-top: 1rem; padding-bottom: 0.75rem; }
   .hero { min-height: 0; }
   .hero-left { padding: 2.25rem 1.25rem 2rem; }
   .brand { margin-bottom: 1.75rem; gap: 0.8rem; }
@@ -390,8 +459,8 @@ footer {
   .hero-body { font-size: 0.88rem; line-height: 1.7; max-width: none; }
   .hero-body code { overflow-wrap: anywhere; }
   .hero-actions { flex-direction: column; }
-  .hero-actions a, .working-group-actions a, .cta .btn-primary { width: 100%; text-align: center; padding: 0.95rem 1rem; }
-  .working-group-actions { flex-direction: column; }
+  .hero-actions a, .working-group-actions a, .cta-actions a { width: 100%; text-align: center; padding: 0.95rem 1rem; }
+  .working-group-actions, .cta-actions { flex-direction: column; width: 100%; }
   .hero-right { padding: 0 1rem 1.75rem; background: transparent; }
   .demo-panel { border-radius: 10px; }
   .panel-body { padding: 1rem 0.85rem 0.9rem; }
@@ -404,6 +473,8 @@ footer {
   .section { padding: 2.5rem 1.25rem; }
   .section h2 { font-size: 1.45rem; }
   .section p { font-size: 0.86rem; }
+  .core-list li { grid-template-columns: 1fr; gap: 0.2rem; }
+  .core-list code { overflow-wrap: anywhere; }
   .json-block { font-size: 0.68rem; padding: 0.9rem 1rem; }
   .apply-select, .apply-email { font-size: 16px; }
   .apply-submit { padding: 0.95rem; }
@@ -415,18 +486,22 @@ footer {
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="grid-bg"></div>
 
 <header>
   <span class="header-meta">Open Standard · v0.3 · MIT</span>
-  <nav>
+  <nav aria-label="Main">
     <a href="https://github.com/disclose-framework" target="_blank" rel="noopener">GitHub</a>
     <a href="#overview">Overview</a>
     <a href="#features">Framework</a>
+    <a href="#signals">Signals</a>
     <a href="#signatories">Signatories</a>
     <a href="#working-group">Working Group</a>
   </nav>
 </header>
+
+<main id="main">
 
 <section class="hero" id="overview">
   <div class="hero-left">
@@ -444,7 +519,7 @@ footer {
     </p>
     <div class="hero-actions">
       <a href="https://github.com/disclose-framework/spec/blob/main/specification/overview.md" target="_blank" rel="noopener" class="btn-primary">Read the Spec</a>
-      <a href="https://github.com/disclose-framework" target="_blank" rel="noopener" class="btn-secondary">View on GitHub</a>
+      <a href="#working-group" class="btn-secondary">Join the Working Group</a>
     </div>
   </div>
 
@@ -495,7 +570,7 @@ footer {
 <div class="stats">
   <div class="stat">
     <div class="stat-num">/.well-known/disclose</div>
-    <div class="stat-label">Canonical discovery path. Same convention as robots.txt. No registry required.</div>
+    <div class="stat-label">Canonical discovery path. Same convention as robots.txt. No merchant registry required.</div>
   </div>
   <div class="stat">
     <div class="stat-num">Three attestation levels</div>
@@ -519,7 +594,7 @@ footer {
     <div class="feature-num">02 · Attestation</div>
     <h2 class="feature-title">Source and strength are explicit.</h2>
     <p class="feature-body">
-      Every signal carries an attestation level: <code>none</code> (self-reported), <code>computed</code> (pulled from a platform API), or <code>signatory</code> (cryptographically signed by a named third party). Agents decide how much weight each level earns.
+      Every signal carries an attestation level: <code>none</code> (self-reported), <code>computed</code> (calculated from source system data by a third-party tool), or <code>signatory</code> (cryptographically signed by an authorized third party). Agents decide how much weight each level earns.
     </p>
   </div>
   <div class="feature">
@@ -544,6 +619,44 @@ footer {
   </div>
 </section>
 
+<!-- NEW: Core Commerce Profile + broader library + selective disclosure -->
+<section class="section" id="signals">
+  <div class="section-label">Signals</div>
+  <div>
+    <h2>Seven core signals to start. A full library behind them.</h2>
+    <p>
+      The Core Commerce Profile is the first standard signal set for agentic commerce. Each core signal uses a trailing 90-day window, a published methodology, and declared freshness, so the same number means the same thing at every merchant.
+    </p>
+    <ul class="core-list">
+      <li><code>product_return_rate</code><span>Returned units over shipped units</span></li>
+      <li><code>on_time_shipment_rate</code><span>Orders shipped within the stated window</span></li>
+      <li><code>order_accuracy_rate</code><span>Orders without wrong or damaged items</span></li>
+      <li><code>refund_processing_time_median_days</code><span>Return receipt to refund, median</span></li>
+      <li><code>chargeback_rate</code><span>Chargebacks over completed transactions</span></li>
+      <li><code>dispute_win_rate</code><span>Disputes resolved in the merchant's favour</span></li>
+      <li><code>platform_seller_tenure_days</code><span>Days active on the primary platform</span></li>
+    </ul>
+    <h3>The broader attribute library</h3>
+    <ul class="category-list">
+      <li>Product quality</li>
+      <li>Returns and refunds</li>
+      <li>Fulfillment</li>
+      <li>Inventory and availability</li>
+      <li>Shipping and delivery</li>
+      <li>Financial risk</li>
+      <li>Customer support</li>
+      <li>Pricing integrity</li>
+      <li>Subscriptions</li>
+      <li>Sustainability and ethics</li>
+      <li>Identity and legitimacy</li>
+      <li>Review signals</li>
+    </ul>
+    <p>
+      Participation is voluntary. A merchant can publish one signal or all seven and add more over time. A missing signal has no defined meaning, and agents are told not to treat absence as poor performance or concealment.
+    </p>
+  </div>
+</section>
+
 <section class="section" id="signatories">
   <div class="section-label">Signatories</div>
   <div>
@@ -558,15 +671,18 @@ footer {
       </div>
       <div class="tier">
         <div class="tier-name">computed</div>
-        <div class="tier-desc">Calculated from platform data via API. Harder to fake.</div>
+        <div class="tier-desc">Calculated from platform data by a third-party tool. Harder to fake.</div>
       </div>
       <div class="tier">
         <div class="tier-name">signatory</div>
-        <div class="tier-desc">Signed by a named third party with something to lose.</div>
+        <div class="tier-desc">Signed by an authorized third party with something to lose.</div>
       </div>
     </div>
     <p>
-      Returns platforms, logistics providers, and payment processors are natural Signatories. The strongest are BNPL providers. They carry direct financial exposure when a merchant fails to deliver, so their attestations are backed by capital, not just reputation.
+      Signatories are listed in a public registry, authorized one signal at a time, and can be suspended or revoked in the open. A Signatory vouches for specific numbers, never for the merchant as a whole.
+    </p>
+    <p>
+      Returns platforms, logistics providers, and payment processors are natural Signatories. BNPL providers are especially strong candidates. They carry direct financial exposure when a merchant fails to deliver, so their attestations are backed by capital, not just reputation.
     </p>
     <p>
       Platforms attesting to their own merchants have a conflict of interest. Independent Signatories are the design choice that keeps the evaluation layer from belonging to any one platform.
@@ -579,17 +695,24 @@ footer {
   <div>
     <h2>One endpoint. Provenance attached to every value.</h2>
     <p>
-      An agent fetches a single disclosure document. Each signal arrives with its attestation level, observation window, and freshness metadata, so the agent knows what it is looking at and how recent it is.
+      An agent fetches a single disclosure document. Each signal arrives with its attestation level, observation window, methodology, and freshness metadata, so the agent knows what it is looking at and how recent it is.
     </p>
-<pre class="json-block">{
-  <span class="k">"signal"</span>: <span class="s">"on_time_shipment_rate"</span>,
+<pre class="json-block"><span class="k">"disclose:on_time_shipment_rate"</span>: {
   <span class="k">"value"</span>: <span class="n">0.962</span>,
-  <span class="k">"scope"</span>: <span class="s">"merchant"</span>,
+  <span class="k">"unit"</span>: <span class="s">"ratio"</span>,
+  <span class="k">"observation_window_days"</span>: <span class="n">90</span>,
+  <span class="k">"window_start"</span>: <span class="s">"2026-07-03T00:00:00Z"</span>,
+  <span class="k">"window_end"</span>: <span class="s">"2026-09-30T23:59:59Z"</span>,
+  <span class="k">"generated_at"</span>: <span class="s">"2026-10-01T09:00:00Z"</span>,
+  <span class="k">"reported_by"</span>: <span class="s">"example-logistics.com"</span>,
+  <span class="k">"source_of_record"</span>: <span class="s">"example_logistics_api"</span>,
   <span class="k">"attestation_level"</span>: <span class="s">"signatory"</span>,
-  <span class="k">"signatory_name"</span>: <span class="s">"Example Logistics"</span>,
-  <span class="k">"window_start"</span>: <span class="s">"2026-07-01"</span>,
-  <span class="k">"window_end"</span>: <span class="s">"2026-09-30"</span>,
-  <span class="k">"generated_at"</span>: <span class="s">"2026-10-01T09:00:00Z"</span>
+  <span class="k">"methodology_version"</span>: <span class="s">"core-commerce-v0.1"</span>,
+  <span class="k">"attestation"</span>: {
+    <span class="k">"signatory_id"</span>: <span class="s">"example-logistics.com"</span>,
+    <span class="k">"signing_key_id"</span>: <span class="s">"exlog-2026"</span>,
+    <span class="k">"signature"</span>: <span class="s">"eyJhbGciOiJFUzI1NiJ9..."</span>
+  }
 }</pre>
     <p class="footnote">Simplified and illustrative. See the spec for the full disclosure document. Agents interpret; the standard does not.</p>
   </div>
@@ -603,7 +726,10 @@ footer {
       Disclose is published as a framework, not a protocol. The distinction is intentional. The Core Commerce Profile, the merchant publishing model, the agent consumption model, and the Signatory registry are still being validated through implementation.
     </p>
     <p>
-      The specification is designed to be owned by no single company. Independent governance is the goal once merchants, agent platforms, infrastructure providers, and Signatories are participating. Every material change happens in public on GitHub.
+      The specification is designed to be owned by no single company. The spec defines public triggers for moving to working group governance, such as live merchant publishers, independent agent consumers, and Signatory applications. Every material change happens in public on GitHub.
+    </p>
+    <p>
+      Commercial implementations, including Disclose Labs products like Sure Signal, follow the same rules as everyone else and get no special status under the spec.
     </p>
   </div>
 </section>
@@ -618,10 +744,6 @@ footer {
     <p>
       We are looking for merchants willing to publish, potential Signatories willing to attest signals they already compute, and agent teams willing to consume the data and tell us what is missing.
     </p>
-    <div class="working-group-actions">
-      <a href="https://github.com/disclose-framework/spec/blob/main/specification/overview.md" target="_blank" rel="noopener" class="btn-secondary">Read the Spec</a>
-      <a href="https://github.com/disclose-framework" target="_blank" rel="noopener" class="btn-primary">GitHub</a>
-    </div>
     <div class="apply-block">
       <label class="apply-label" for="apply-email">Apply to join</label>
       <form class="apply-row" id="apply-form" action="https://formspree.io/f/xwvjdlad" method="POST">
@@ -633,7 +755,7 @@ footer {
           <option value="Agent platform">Agent platform</option>
           <option value="Other">Other</option>
         </select>
-        <input type="email" id="apply-email" name="email" class="apply-email" placeholder="you@company.com" required>
+        <input type="email" id="apply-email" name="email" class="apply-email" placeholder="you@company.com" autocomplete="email" required>
         <input type="hidden" name="_subject" value="Disclose working group request">
         <div class="honeypot" aria-hidden="true">
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
@@ -641,14 +763,24 @@ footer {
         <button type="submit" class="apply-submit">Request to join</button>
       </form>
       <p class="apply-status" id="apply-status" aria-live="polite"></p>
+      <p class="apply-privacy">We only use your email to follow up about the working group.</p>
+    </div>
+    <div class="working-group-actions">
+      <a href="https://github.com/disclose-framework/spec/blob/main/specification/overview.md" target="_blank" rel="noopener" class="btn-secondary">Read the Spec</a>
+      <a href="https://github.com/disclose-framework" target="_blank" rel="noopener" class="btn-secondary">GitHub</a>
     </div>
   </div>
 </section>
 
 <section class="cta">
   <div class="cta-text">Agents should not have to guess.</div>
-  <a href="https://github.com/disclose-framework/spec/blob/main/specification/overview.md" target="_blank" rel="noopener" class="btn-primary">Read the Spec</a>
+  <div class="cta-actions">
+    <a href="https://github.com/disclose-framework/spec/blob/main/specification/overview.md" target="_blank" rel="noopener" class="btn-primary">Read the Spec</a>
+    <a href="#working-group" class="btn-secondary">Join the Working Group</a>
+  </div>
 </section>
+
+</main>
 
 <footer>
   <div class="footer-left">
@@ -682,11 +814,11 @@ if (applyForm) {
         applyStatus.textContent = 'Request received. We will be in touch.';
         applyStatus.classList.add('is-success');
       } else {
-        applyStatus.textContent = 'Something went wrong. Please try again.';
+        applyStatus.textContent = 'Could not send your request. Please check your email address and try again.';
         applyStatus.classList.add('is-error');
       }
     } catch (err) {
-      applyStatus.textContent = 'Something went wrong. Please try again.';
+      applyStatus.textContent = 'Could not send. Check your connection and try again.';
       applyStatus.classList.add('is-error');
     } finally {
       submitBtn.disabled = false;
