@@ -16,7 +16,7 @@
 <meta name="author" content="Daniel Whitefield">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm research manifesto, confident and data-forward.
    IDEA: an analyst's published manifesto page: one column of argument punctuated by figure cards.
@@ -46,11 +46,13 @@ a:hover{color:var(--mute)}
 @media(max-width:600px){.top nav a:not(:last-child){display:none}}
 .hero{position:relative;overflow:hidden;padding:clamp(64px,10vw,120px) 20px clamp(48px,7vw,88px);text-align:center}
 .hero svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.hero svg path{stroke:var(--blue);stroke-width:1.4;opacity:.22;fill:none;animation:drift 9s ease-in-out infinite alternate}
+.hero svg path{stroke:var(--blue);stroke-width:1.4;opacity:.13;fill:none;animation:drift 9s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translateY(-10px);opacity:.1}}
-.hero-in{position:relative;max-width:760px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:20px}
-.eyebrow{font-size:14px;letter-spacing:.02em;color:var(--mute);margin:0}
-h1{font-size:clamp(38px,6.4vw,64px);line-height:1.04;letter-spacing:-.025em;font-weight:600;margin:0;text-wrap:balance}
+.hero-in{position:relative;max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.eyebrow{font-size:15px;color:var(--mute);margin:0 0 18px}
+h1{margin:0 0 30px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:.14em}
+h1 .cap{display:block;text-transform:uppercase;white-space:nowrap;font-size:clamp(20px,6.4vw,72px);font-weight:800;letter-spacing:-.01em}
+h1 .sub{display:block;font-size:clamp(16px,4.4vw,48px);font-weight:400;letter-spacing:-.02em}
 .by{display:flex;align-items:center;gap:12px;font-size:15px;margin:0}
 .av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
 .by span{color:var(--mute)}
@@ -63,7 +65,7 @@ h1{font-size:clamp(38px,6.4vw,64px);line-height:1.04;letter-spacing:-.025em;font
   <svg id="strokes" aria-hidden="true" preserveAspectRatio="none"></svg>
   <div class="hero-in">
     <p class="eyebrow">A Disclose manifesto</p>
-    <h1>The confidence layer is here</h1>
+    <h1><span class="cap">The confidence layer</span> <span class="sub">it’s here</span></h1>
     <p class="by"><span class="av">DW</span>Daniel Whitefield</p>
   </div>
 </section>
@@ -377,6 +379,7 @@ figcaption{font-size:13px;color:var(--mute);margin-top:22px;line-height:1.5}
 <p>I see three ways this goes. Verdicts stay verdicts and agents keep reading them, which may be good enough for small routine buys for a while. Or a few large agent platforms fold seller evaluation into their own private graphs, which the Open Markets Institute's 71-page report this fall suggests is the default if nobody acts. Or observations get published at the source, signed by parties with something to lose, and read by agents that compute confidence for the buyer they serve.</p>
 <p>The first push will not come from the platforms, because a platform's score is a source of lock-in. It will come from the agent side. A seller has little reason to publish until an agent reads the file, and a Signatory has little reason to sign until sellers publish. So the first agent that looks up a seller's record before it buys starts the chain. Once one agent is reading, the sellers whose numbers beat their star rating will publish first.</p>
 <p>The split of work will look a lot like the one Josh describes for marketing. Humans keep what takes judgment: running an operation whose record is good, choosing what to disclose, deciding whose name to stand behind. Agents take the loop: reading every record, checking every signature, and recomputing confidence each time a figure moves.</p>
+<p><strong>From B2A to A2A.</strong> A year ago, <a href="https://ibmix.de/en/blog/business-to-agent-when-your-next-customer-isnt-human/">IBM iX described a "Business-to-Agent (B2A) era,"</a> where the assumption that a human makes the buying decision breaks. That first stage is about businesses learning to sell to agents. It won't stay one-sided for long. Sellers are already putting agents on their side of the counter, and soon the buyer's agent will be talking to the seller's agent. In B2A, a seller publishes a page and hopes the agent believes it. In A2A, the seller's agent answers in real time and reveals more as the buyer's agent digs deeper. Two agents that can each say anything is claim inflation at full speed. The only thing that settles it is a figure neither agent wrote.</p>
 <p>None of this is limited to stores. A supplier can publish on-time delivery against contract. A contractor can publish whether its insurance is current. An employer can publish whether payroll has ever been late. Commerce is simply where agents are spending money first, so it is where the confidence layer shows up first.</p>
 <p>It will not be long before every considered purchase starts with an agent reading a record. The practical question for every operator becomes: when an agent checks our record, what does it find, and who signed it?</p>
 
